@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f4f7;
+  --foreground: #16171a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-display), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #f3f4f7;
+  color: #16171a;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Unified studio canvas across header, runway stage, and product rail */
+.noir-unified-canvas {
+  background: linear-gradient(135deg, #f6f7f9 0%, #eff1f5 55%, #f4f5f8 100%);
+}
+
+/* Smooth right-edge fade on model layer so exiting foreground looks dissolve instead of hard-clipping */
+.runway-stage-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 89%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 89%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes noirPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.noir-popup-card {
+  animation: noirPopIn 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
